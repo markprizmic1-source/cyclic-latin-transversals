@@ -1,6 +1,6 @@
 # Transversals of the cyclic Latin squares of orders 27 and 29
 
-New terms for OEIS [A006717](https://oeis.org/A006717) and [A003111](https://oeis.org/A003111). These count the transversals of the Cayley table of Z_n, equivalently orthomorphisms, complete mappings, or toroidal semi-queens solutions. The previous record was order 25 (2007).
+New terms for OEIS [A006717](https://oeis.org/A006717) and [A003111](https://oeis.org/A003111). These count the transversals of the Cayley table of Z_n, equivalently orthomorphisms, complete mappings, or toroidal semi-queens solutions. The previous record was order 25 (2006).
 
 | n  | T(n) (A006717)               | T(n)/n (A003111)          |
 |----|------------------------------|---------------------------|

@@ -18,7 +18,7 @@
 \maketitle
 
 \begin{abstract}
-Let $T(n)$ be the number of transversals in the Cayley table of $\mathbb{Z}_n$, equivalently the number of orthomorphisms, complete mappings, or toroidal semi-queens solutions of order $n$ (OEIS A006717 and A003111). Values of $T(n)$ have been known only for odd $n\le 25$, with no new term since 2007. We compute
+Let $T(n)$ be the number of transversals in the Cayley table of $\mathbb{Z}_n$, equivalently the number of orthomorphisms, complete mappings, or toroidal semi-queens solutions of order $n$ (OEIS A006717 and A003111). Values of $T(n)$ have been known only for odd $n\le 25$, with no new term since 2006. We compute
 \[
 T(27)=4\,431\,651\,025\,621\,584\,195 \quad\text{and}\quad T(29)=541\,552\,703\,138\,974\,221\,087.
 \]
@@ -29,7 +29,7 @@ We use an inclusion--exclusion formula, reduced by the affine group of $\mathbb{
 
 A \emph{transversal} of a Latin square of order $n$ is a set of $n$ cells, one in each row and each column, containing each symbol exactly once. For the Cayley table $L_n$ of $\mathbb{Z}_n$, with entry $i+j$ in cell $(i,j)$, a transversal is a permutation $\sigma$ of $\mathbb{Z}_n$ such that $x\mapsto x+\sigma(x)$ is also a permutation. Such $\sigma$ are the \emph{orthomorphisms} (or, up to sign, \emph{complete mappings}) of $\mathbb{Z}_n$. They also correspond to placements of $n$ non-attacking semi-queens on an $n\times n$ torus~\cite{vardi}.
 
-Write $T(n)$ for the number of transversals of $L_n$. For even $n$, $T(n)=0$. For odd $n$, $T(n)$ is sequence A006717 (indexed by $(n-1)/2$) of the OEIS~\cite{oeis}. The normalised count $T(n)/n$, the number of transversals through a fixed cell, is A003111. Exact values are known for all odd $n\le 25$, through the work of Novakovi\'c~\cite{novakovic}, Shieh, Hsiang and Hsu~\cite{shh,shieh}, and McKay, McLeod and Wanless~\cite{mmw}; see~\cite{oeis} for the history. The last of these, $T(25)$, has stood since 2007.
+Write $T(n)$ for the number of transversals of $L_n$. For even $n$, $T(n)=0$. For odd $n$, $T(n)$ is sequence A006717 (indexed by $(n-1)/2$) of the OEIS~\cite{oeis}. The normalised count $T(n)/n$, the number of transversals through a fixed cell, is A003111. Exact values are known for all odd $n\le 25$, through the work of Novakovi\'c~\cite{novakovic}, Shieh, Hsiang and Hsu~\cite{shh,shieh}, and McKay, McLeod and Wanless~\cite{mmw}; see~\cite{oeis} for the history. The last of these, $T(25)$, has stood since 2006.
 
 The asymptotic behaviour of $T(n)$ was a long-standing question (Vardi's conjecture). It was settled by Eberhard, Manners and Mrazovi\'c~\cite{emm}, who proved that for odd $n$
 \begin{equation}\label{eq:emm}
