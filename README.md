@@ -32,7 +32,7 @@ For n = 29 this leaves 662,369 × 18,512,792 pairs, each needing 29 popcounts. P
 - CRT consistency: the two residue channels combine to a 62-bit (n = 27) or 69-bit (n = 29) value. An error in either channel would give a value of about 125 bits.
 - All Cavenagh–Wanless congruences hold. In particular T(29)/29 ≡ −2 (mod 29) and 3 | T(29)/29.
 - For n = 27, two independent full runs (Windows/clang, 8 threads and Linux/gcc, 2 threads) agree.
-- For n = 29, an independent Windows run agrees orbit by orbit on the 440,113 orbits it has finished so far.
+- For n = 29, an independent Windows run agrees orbit by orbit on the 440,113 orbits (about two thirds) it covered before being stopped.
 - The ratio to the Eberhard–Manners–Mrazović asymptotic e^(−1/2) n!² / n^(n−1) continues its smooth trend: 1.0130, 1.0121, 1.0112.
 
 ## Reproduce
