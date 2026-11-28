@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{The number of transversals in the cyclic Latin squares\\ of orders 27 and 29}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $T(n)$ be the number of transversals in the Cayley table of $\mathbb{Z}_n$, equivalently the number of orthomorphisms, complete mappings, or toroidal semi-queens solutions of order $n$ (OEIS A006717 and A003111). Values of $T(n)$ have been known only for odd $n\le 25$, with no new term since 2007. We compute
+\[
+T(27)=4\,431\,651\,025\,621\,584\,195 \quad\text{and}\quad T(29)=541\,552\,703\,138\,974\,221\,087.
+\]
+We use an inclusion--exclusion formula, reduced by the affine group of $\mathbb{Z}_n$ on one set and by translations on the other. The results are checked in several ways: two exact residue channels combined by the Chinese remainder theorem, the congruences of Cavenagh and Wanless, an independent second run, and agreement with the Eberhard--Manners--Mrazovi\'c asymptotic. The new data also suggest a second-order term: $T(n)\big/\big(e^{-1/2}n!^2/n^{n-1}\big)\approx 1+c/n$ with $c\approx 1/3$.
+\end{abstract}
+
+\section{Introduction}
+
+A \emph{transversal} of a Latin square of order $n$ is a set of $n$ cells, one in each row and each column, containing each symbol exactly once. For the Cayley table $L_n$ of $\mathbb{Z}_n$, with entry $i+j$ in cell $(i,j)$, a transversal is a permutation $\sigma$ of $\mathbb{Z}_n$ such that $x\mapsto x+\sigma(x)$ is also a permutation. Such $\sigma$ are the \emph{orthomorphisms} (or, up to sign, \emph{complete mappings}) of $\mathbb{Z}_n$. They also correspond to placements of $n$ non-attacking semi-queens on an $n\times n$ torus~\cite{vardi}.
+
+Write $T(n)$ for the number of transversals of $L_n$. For even $n$, $T(n)=0$. For odd $n$, $T(n)$ is sequence A006717 (indexed by $(n-1)/2$) of the OEIS~\cite{oeis}. The normalised count $T(n)/n$, the number of transversals through a fixed cell, is A003111. Exact values are known for all odd $n\le 25$, through the work of Novakovi\'c~\cite{novakovic}, Shieh, Hsiang and Hsu~\cite{shh,shieh}, and McKay, McLeod and Wanless~\cite{mmw}; see~\cite{oeis} for the history. The last of these, $T(25)$, has stood since 2007.
+
+The asymptotic behaviour of $T(n)$ was a long-standing question (Vardi's conjecture). It was settled by Eberhard, Manners and Mrazovi\'c~\cite{emm}, who proved that for odd $n$
+\begin{equation}\label{eq:emm}
+T(n)=\bigl(e^{-1/2}+o(1)\bigr)\,\frac{n!^2}{n^{n-1}}.
+\end{equation}
+Cavenagh and Wanless~\cite{cw} proved several congruences for $b(n)=T(n)/n$. For odd $n$, $b(n)$ is odd. If $n>3$ and $n\not\equiv1\pmod 3$ then $3\mid b(n)$. If $n$ is composite then $n\mid b(n)$. If $n$ is prime then $b(n)\equiv-2\pmod n$.
+
+In this note we extend the table to $n=27$ and $n=29$.
+
+\begin{theorem}\label{thm:main}
+\begin{align*}
+T(27)&=4\,431\,651\,025\,621\,584\,195, & T(27)/27&=164\,135\,223\,171\,169\,785,\\
+T(29)&=541\,552\,703\,138\,974\,221\,087, & T(29)/29&=18\,674\,231\,142\,723\,249\,003.
+\end{align*}
+\end{theorem}
+
+\section{The counting formula and its symmetries}
+
+For $R,S\subseteq\mathbb{Z}_n$ and $j\in\mathbb{Z}_n$, let $c_j(R,S)=\#\{r\in R: r+j\in S\}=|R\cap(S-j)|$, and set
+\[
+F(R,S)=\prod_{j\in\mathbb{Z}_n}c_j(R,S).
+\]
+
+\begin{lemma}\label{lem:ie}
+For every $n\ge1$,
+\[
+T(n)=\sum_{R\subseteq\mathbb{Z}_n}\ \sum_{S\subseteq\mathbb{Z}_n}(-1)^{|R|+|S|}\,F(R,S).
+\]
+\end{lemma}
+
+\begin{proof}
+$F(R,S)$ counts maps $\rho:\mathbb{Z}_n\to R$ (column $j$ is assigned the row $\rho(j)$) with every symbol $\rho(j)+j$ in $S$. Such a map is a transversal exactly when $\rho$ is surjective onto $\mathbb{Z}_n$ and the symbol map $j\mapsto\rho(j)+j$ is surjective onto $\mathbb{Z}_n$. By inclusion--exclusion over the sets of rows and symbols used, the number of maps meeting both conditions is $\sum_{R,S}(-1)^{(n-|R|)+(n-|S|)}F(R,S)$. Since $(-1)^{2n}=1$, this is the stated sum.
+\end{proof}
+
+The sum has $4^n$ terms, too many to evaluate directly when $n=29$. Two symmetries cut it down.
+
+\begin{lemma}\label{lem:sym}
+Let $g(x)=ux+t$ with $u\in\mathbb{Z}_n^{\times}$ and $t\in\mathbb{Z}_n$, and let $s\in\mathbb{Z}_n$. Then
+\[
+F(g(R),g(S))=F(R,S)\quad\text{and}\quad F(R,S+s)=F(R,S).
+\]
+\end{lemma}
+
+\begin{proof}
+$c_j(g(R),g(S))=|g(R)\cap(g(S)-j)|=|R\cap(S-u^{-1}j)|=c_{u^{-1}j}(R,S)$, and $j\mapsto u^{-1}j$ permutes $\mathbb{Z}_n$. Likewise $c_j(R,S+s)=c_{j-s}(R,S)$.
+\end{proof}
+
+Let $G=\mathrm{AGL}(1,\mathbb{Z}_n)$, of order $n\varphi(n)$. Fix $R$ and $g\in G$. Since $S\mapsto g(S)$ is a bijection on subsets and preserves $|S|$, we get $\sum_S(-1)^{|S|}F(g(R),S)=\sum_S(-1)^{|S|}F(R,S)$. Hence
+\begin{equation}\label{eq:reduced}
+T(n)=\sum_{R\in\mathcal{R}}|G\cdot R|\,(-1)^{|R|}\sum_{N\in\mathcal{N}}p(N)\,(-1)^{|N|}F(R,N),
+\end{equation}
+where $\mathcal{R}$ is a set of representatives of the $G$-orbits on nonempty subsets of $\mathbb{Z}_n$, and $\mathcal{N}$ is a set of representatives of the translation classes (binary necklaces of length $n$). Here $p(N)$ is the size of the class of $N$, that is, the period of $N$ as a cyclic word. The empty set contributes $0$ and is omitted.
+
+Two further observations remove most of the work.
+\begin{itemize}
+\item If some $c_j(R,N)=0$ then $F(R,N)=0$. Since $\sum_j c_j=|R|\,|N|$, only necklaces with $|N|\ge\lceil n/|R|\rceil$ can contribute. We sort necklaces by weight and start at that threshold.
+\item The condition ``$c_j\ne0$ for all $j$'' is equivalent to $\bigcup_{r\in R}(N-r)=\mathbb{Z}_n$. This can be tested with $|R|$ word-level rotations and ORs before any product is formed.
+\end{itemize}
+Each $c_j$ is a single population count of $R\wedge\mathrm{rot}(N,j)$ on an $n$-bit word.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $|G|$ & $|\mathcal{R}|$ (orbits of $R$) & $|\mathcal{N}|$ (necklaces)\\
+\midrule
+25 & 500 & 67\,561 & 1\,342\,184\\
+27 & 486 & 277\,533 & 4\,971\,068\\
+29 & 812 & 662\,369 & 18\,512\,792\\
+\bottomrule
+\end{tabular}
+\caption{Sizes of the reduced sums in~\eqref{eq:reduced}.}
+\label{tab:sizes}
+\end{table}
+
+\section{Implementation}
+
+The program is a single C file of about 200 lines (see the repository below). Subsets are $n$-bit masks. Orbit representatives are the lexicographically least masks in their $G$-orbit, found by a parallel scan of all $2^n-1$ masks, with orbit sizes $|G|/|\mathrm{Stab}(R)|$. Necklaces are generated by the Fredricksen--Kessler--Maiorana algorithm. Two integrity checks run before any counting: the orbit sizes must sum to $2^n-1$, and the necklace class sizes must sum to $2^n$.
+
+All arithmetic is done exactly in two independent residue channels, modulo $2^{64}$ and modulo the Mersenne prime $P=2^{61}-1$. The Chinese remainder theorem recovers $T(n)$ exactly provided $0\le T(n)<2^{64}P\approx2^{125}$. The contribution of each orbit representative is written to a checkpoint file as it is finished. This makes the computation resumable and allows per-orbit comparison between independent runs.
+
+\begin{remark}[An overflow pitfall]
+The product $F(R,N)$ is at most $|R|^n$, which fits in an unsigned 128-bit integer unless $|R|^n\ge2^{128}$. For $n=29$ this happens when $|R|\ge 22$. An early version reduced the 128-bit product modulo $P$ only after forming it. This corrupted the mod-$P$ channel, but not the mod-$2^{64}$ channel, for the few pairs where the product wrapped. The CRT step exposed the error immediately: at $n=27$ it returned a 125-bit number instead of a 62-bit one. The final program reduces such products factor by factor in both channels. It was revalidated on all orders $n\le 21$.
+\end{remark}
+
+\paragraph{Running time.} Order $27$ took about $9$ hours of wall-clock time on an 8-thread desktop PC (Windows). Order $29$ took about $82$ hours of wall-clock time, roughly $165$ core-hours, on 2 cloud cores (Linux).
+
+\section{Results}
+
+Table~\ref{tab:values} lists all known values, with the ratio to the leading term of~\eqref{eq:emm}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrl}
+\toprule
+$n$ & $T(n)$ & $T(n)/n$ & $T(n)\big/\tfrac{e^{-1/2}n!^2}{n^{n-1}}$\\
+\midrule
+5 & 15 & 3 & 1.073386\\
+7 & 133 & 19 & 1.015608\\
+9 & 2\,025 & 225 & 1.091406\\
+11 & 37\,851 & 3\,441 & 1.015874\\
+13 & 1\,030\,367 & 79\,259 & 1.020702\\
+15 & 36\,362\,925 & 2\,424\,195 & 1.023492\\
+17 & 1\,606\,008\,513 & 94\,471\,089 & 1.018453\\
+19 & 87\,656\,896\,891 & 4\,613\,520\,889 & 1.016972\\
+21 & 5\,778\,121\,715\,415 & 275\,148\,653\,115 & 1.015388\\
+23 & 452\,794\,797\,220\,965 & 19\,686\,730\,313\,955 & 1.014080\\
+25 & 41\,609\,568\,918\,940\,625 & 1\,664\,382\,756\,757\,625 & 1.013000\\
+\textbf{27} & \textbf{4\,431\,651\,025\,621\,584\,195} & \textbf{164\,135\,223\,171\,169\,785} & 1.012057\\
+\textbf{29} & \textbf{541\,552\,703\,138\,974\,221\,087} & \textbf{18\,674\,231\,142\,723\,249\,003} & 1.011240\\
+\bottomrule
+\end{tabular}
+\caption{Transversals of the cyclic Latin square of odd order $n$. New values in bold.}
+\label{tab:values}
+\end{table}
+
+\section{Verification}
+
+\begin{enumerate}
+\item \textbf{Known values.} The program reproduces every previously known value, $n\le 25$.
+\item \textbf{Two residue channels.} The two channels are computed independently. A wrong partial result in either one would make the CRT reconstruction an essentially random residue modulo $2^{64}P$, of about 125 bits. For $n=27$ and $n=29$ the reconstructed values have 62 and 69 bits, and they agree with the asymptotic~\eqref{eq:emm} to about $1\%$.
+\item \textbf{Cavenagh--Wanless congruences.} Both new values satisfy every congruence of~\cite{cw}. Both $b(27)$ and $b(29)$ are odd. $27\mid b(27)$ (and hence $3\mid b(27)$). $3\mid b(29)$, since $29\equiv2\pmod3$. And $b(29)\equiv27\equiv-2\pmod{29}$. A random integer would pass the last two tests for $n=29$ with probability $1/87$.
+\item \textbf{Independent runs.} For $n=27$, two complete runs agree exactly. One used an earlier program on 8 threads under Windows; the other used later versions on 2 threads under Linux. They agree in the mod-$2^{64}$ channel, and also in the raw mod-$P$ channel, where both carried the single overflow-affected orbit ($R=\mathbb{Z}_{27}$) in the same way before it was recomputed with the corrected program. The orbits were split differently between threads, and the two builds used different compilers. For $n=29$, an independent Windows run of the earlier program has so far completed $440\,113$ of the $662\,369$ orbits. Its per-orbit contributions agree with the main run in the mod-$2^{64}$ channel for every one of these orbits. In the mod-$P$ channel they agree for all but one orbit. That orbit, $R=\{0,1,\dots,21\}$, is one of those affected by the overflow described above. (This run will be completed and reported in a future version.)
+\item \textbf{Asymptotic trend.} The ratio in the last column of Table~\ref{tab:values} decreases smoothly toward $1$ from $n=17$ on, and the new values continue the trend.
+\end{enumerate}
+
+\section{A remark on the second-order term}
+
+The ratio $r(n)=T(n)\big/\bigl(e^{-1/2}n!^2/n^{n-1}\bigr)$ in Table~\ref{tab:values} approaches $1$ roughly like $1+c/n$:
+\[
+\begin{array}{c|cccccccc}
+n & 15 & 17 & 19 & 21 & 23 & 25 & 27 & 29\\\hline
+n\,(r(n)-1) & 0.3524 & 0.3137 & 0.3225 & 0.3231 & 0.3238 & 0.3250 & 0.3255 & 0.3260
+\end{array}
+\]
+Fitting $n(r(n)-1)\approx c+d/n$ to consecutive pairs gives $c\approx0.3325$ from $n\in\{25,27\}$ and $c\approx0.3316$ from $n\in\{27,29\}$. This suggests
+\[
+T(n)=e^{-1/2}\,\frac{n!^2}{n^{n-1}}\Bigl(1+\frac{c}{n}+O(n^{-2})\Bigr),\qquad c\approx\tfrac13 .
+\]
+The result of~\cite{emm} gives only an $o(1)$ error term for transversals (the case $d=2$; see also~\cite{eberhard}). We are not aware of a proof of a $1/n$ term or of a predicted value of $c$. We record the observation as a question.
+
+\section*{Data and code}
+The source code, the per-orbit contributions for $n=27$ and $n=29$ in both residue channels, and the raw outputs are available at\\
+\url{https://github.com/markprizmic1-source/cyclic-latin-transversals}.
+Anyone can check Theorem~\ref{thm:main} from the per-orbit files by summing two columns, or recompute any subset of orbits independently.
+
+\section*{Acknowledgements}
+The computations, the code and a first draft of this note were produced with the assistance of Claude, an AI model by Anthropic. The author directed the work, ran the independent desktop computations, and is responsible for the content.
+
+\begin{thebibliography}{99}
+\bibitem{cw} N.~J. Cavenagh and I.~M. Wanless, On the number of transversals in Cayley tables of cyclic groups, \emph{Discrete Appl. Math.} \textbf{158} (2010), 136--146.
+\bibitem{eberhard} S.~Eberhard, More on additive triples of bijections, arXiv:1704.02407.
+\bibitem{emm} S.~Eberhard, F.~Manners and R.~Mrazovi\'c, Additive triples of bijections, or the toroidal semiqueens problem, \emph{J. Eur. Math. Soc.} \textbf{21} (2019), 441--463, doi:10.4171/JEMS/841.
+\bibitem{mmw} B.~D. McKay, J.~C. McLeod and I.~M. Wanless, The number of transversals in a Latin square, \emph{Des. Codes Cryptogr.} \textbf{40} (2006), 269--284.
+\bibitem{novakovic} D.~Novakovi\'c, Computation of the number of complete mappings for permutations, \emph{Cybernet. Systems Anal.} \textbf{36} (2000), 244--247.
+\bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, sequences A006717 and A003111, \url{https://oeis.org}.
+\bibitem{shh} Y.~P. Shieh, J.~Hsiang and D.~F. Hsu, On the enumeration of Abelian $k$-complete mappings, \emph{Congr. Numer.} \textbf{144} (2000), 67--88.
+\bibitem{shieh} Y.~P. Shieh, \emph{Partition strategies for \#P-complete problems with applications to enumerative combinatorics}, PhD thesis, National Taiwan University, 2001.
+\bibitem{vardi} I.~Vardi, \emph{Computational Recreations in Mathematica}, Addison-Wesley, 1991.
+\end{thebibliography}
+
+\end{document}
