@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Transversals of the cyclic Latin squares of orders 27 and 29"
+authors:
+  - family-names: "Prizmic"
+    given-names: "Mark Vladimir"
+    email: "markvprizmic@alumni.ucla.edu"
+repository-code: "https://github.com/markprizmic1-source/cyclic-latin-transversals"
+date-released: 2026-11-28
+license: MIT
+abstract: >-
+  New terms of OEIS A006717 and A003111 (transversals of the cyclic Latin square, complete mappings of Z_n) for n = 27 and 29, with paper, code and per-orbit data. Produced with the assistance of Claude (Anthropic); not refereed.
+keywords:
+  - "OEIS A006717"
+  - "OEIS A003111"
+  - "Latin squares"
+  - "transversals"
+  - "complete mappings"
+  - "orthomorphisms"

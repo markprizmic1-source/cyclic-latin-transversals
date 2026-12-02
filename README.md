@@ -65,4 +65,4 @@ Mark Vladimir Prizmic (markvprizmic@alumni.ucla.edu). The computations, code and
 
 ## License
 
-Code: MIT. Data and paper: CC BY 4.0.
+Code: [MIT](LICENSE). Data and paper: [CC BY 4.0](LICENSE-TEXT.md).
